@@ -9,6 +9,8 @@ struct SpecScreen {
     let name: String
     /// The menu page that is open, if the menu is.
     var menu: SidePanelPage? = nil
+    /// What the build drawn offers: everything, or a release's.
+    var features: Features = .everything
     /// Puts the app in the state drawn.
     var arrange: @MainActor (PerformanceState) -> Void = { _ in }
 }
@@ -103,6 +105,18 @@ extension SpecScreen {
         },
         SpecScreen(name: "play-loop-lengths") { $0.quickLoopState.triggerTapped() },
     ] + SidePanelPage.allCases.map { SpecScreen(name: "menu-\($0.rawValue)", menu: $0) }
+        + releaseScreens
+
+    /// The release being made, as it is shipped (`Features.shipping`): its
+    /// play screen on each layout it has, and each page of its menu.
+    static let releaseScreens: [SpecScreen] =
+        Features.shipping.chordLayouts.map { layout in
+            SpecScreen(name: "release-play-\(layout)", features: .shipping) { $0.chordGridLayout = layout }
+        }
+        + [SpecScreen(name: "release-chord-held", features: .shipping) { $0.press(.degree(.V)) }]
+        + Features.shipping.menuPages.map {
+            SpecScreen(name: "release-menu-\($0.rawValue)", menu: $0, features: .shipping)
+        }
 
     /// The menu's pages at their whole length, which the phone only shows a
     /// screen of at a time, with every effect on so that every control shows.

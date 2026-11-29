@@ -8,6 +8,7 @@ import SwiftUI
 /// Place it in a full-screen layer; it draws nothing while closed.
 struct SidePanel: View {
     @Environment(SidePanelState.self) private var panel
+    @Environment(PerformanceState.self) private var state
 
     /// The width of the screen the panel slides over.
     let containerWidth: CGFloat
@@ -87,7 +88,7 @@ struct SidePanel: View {
 
     private func tabs(_ current: SidePanelPage) -> some View {
         HStack(spacing: 3) {
-            ForEach(SidePanelPage.allCases) { page in
+            ForEach(state.features.menuPages) { page in
                 Button { panel.show(page) } label: {
                     Text(page.tabLabel)
                         .font(.system(size: 12, weight: .semibold, design: .monospaced))

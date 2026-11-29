@@ -3,12 +3,14 @@ import SwiftUI
 @main
 struct PerfectoApp: App {
     @State private var state: PerformanceState = {
+        let features  = Features.build
         let logger    = FileLogger()
         let output    = AudioOutput(logger: logger)
         // One "Perfecto" source, which the keys' notes and the steel's go out on.
         let midiOut   = CoreMidiBackend(logger: logger)
         let midi      = MidiSink(backend: midiOut, logger: logger)
-        let announcer = MidiAnnouncerSink(logger: logger)
+        // ChordLink's "Perfecto Link" source, where the build has it.
+        let announcer = features.chordLink ? MidiAnnouncerSink(logger: logger) : nil
         let clock     = MasterClock()
         // The keys' notes and each layer's go through players of their
         // own, so each has its own sound, on the same audio and MIDI. The
@@ -19,6 +21,7 @@ struct PerfectoApp: App {
         let keys = NotePlayer([output.sink, midi, piano.line(.keys)], clock: clock)
         let state = PerformanceState(
             sink:    keys,
+            features: features,
             chordListener: announcer,
             layerSink: {
                 NotePlayer([output.sink, midi, piano.line(.layers)], clock: clock,
@@ -55,7 +58,7 @@ struct PerfectoApp: App {
                 .background(WindowSize())
                 .onAppear {
                     MidiSink.logTopology()
-                    gamepadInput.play(state.gamepad)
+                    if state.features.gamepad { gamepadInput.play(state.gamepad) }
                 }
                 // Nothing sounds while the app is off the screen.
                 .onChange(of: scenePhase) { old, new in

@@ -60,6 +60,7 @@ struct UISpecExportTests {
     private func draw(_ screen: SpecScreen, wholeMenuPage: Bool = false,
                       named name: String, into pdfs: URL) throws -> Drawn {
         let state = PerformanceState(sink: RecordingSink(),
+                                     features: screen.features,
                                      sequencer: SequencerState(defaults: isolatedDefaults()),
                                      // No pieces of the machine's own in the drawings.
                                      scoreLibrary: ScoreLibrary(folder: URL.temporaryDirectory

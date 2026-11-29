@@ -111,7 +111,7 @@ struct PianoView: View {
                         }
                     },
                     onRelease: onKeyUp)
-                if !isExpanded { expandButton(insets: geo.safeAreaInsets) }
+                if !isExpanded && state.features.offersScorePractice { expandButton(insets: geo.safeAreaInsets) }
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
             .clipped()
@@ -126,7 +126,10 @@ struct PianoView: View {
         }
     }
 
+    /// Gives the piano the whole screen, or takes it back: score practice,
+    /// where the build has it.
     private func toggleExpanded() {
+        guard state.features.offersScorePractice else { return }
         withAnimation(.easeOut(duration: 0.25)) { state.piano.isExpanded.toggle() }
     }
 

@@ -347,6 +347,9 @@ final class PerformanceState {
     private var currentContext: ChordContext? = nil
     private(set) var activeVoicingText = "—"
 
+    /// What this build offers (`Features`): the screens and the menu show
+    /// only what it has, and the start is within it.
+    let features: Features
     let sequencerState: SequencerState
     let quickLoopState: QuickLoopState
     let effects: EffectsState
@@ -410,7 +413,10 @@ final class PerformanceState {
     /// (`PianoState.line`); without one the piano stays dark.
     /// `practiceSinks` are what score practice plays its score on, and
     /// `steelSinks` what the lap steel's strings sound on.
+    /// `features` is what the build offers; tests pass a release's list to
+    /// play the app as that release has it.
     init(sink: any ChordEventSink,
+         features: Features = .everything,
          chordListener: (any ChordEventSink)? = nil,
          layerSink: (() -> any ChordEventSink)? = nil,
          layerLead: Double = 0,
@@ -429,6 +435,7 @@ final class PerformanceState {
          clock: (any ClockTickable)? = nil,
          logger: (any Logger)? = nil) {
         let clock = clock ?? MasterClock()
+        self.features     = features
         let arpeggiator = Arpeggiator(downstream: sink, clock: clock)
         self.sink         = chordListener.map { CompositeSink([arpeggiator, $0]) } ?? arpeggiator
         self.chordListener = chordListener
@@ -473,9 +480,27 @@ final class PerformanceState {
         // A sample just recorded is what the keys play next.
         self.micSample.onRecorded = { [weak self] in self?.setSynthPreset(.micSample) }
         attach(sequencerState)
+        startWithin(features)
         self.clock.onTick { [weak self] in
             guard let self else { return }
             self.mode.onClockTick(state: self)
+        }
+    }
+
+    /// Moves each choice the app starts with that `features` leaves out
+    /// to the first it offers.
+    private func startWithin(_ features: Features) {
+        if !features.chordLayouts.contains(chordGridLayout), let first = features.chordLayouts.first {
+            chordGridLayout = first
+        }
+        if !features.centerSurfaces.contains(centerSurface), let first = features.centerSurfaces.first {
+            centerSurface = first
+        }
+        if !features.playSurfaces.contains(playSurface), let first = features.playSurfaces.first {
+            playSurface = first
+        }
+        if !features.sounds.contains(synthPreset), let first = features.sounds.first {
+            setSynthPreset(first)
         }
     }
 
@@ -977,9 +1002,9 @@ extension PerformanceState: KeyboardHost {
             return
         }
         switch button {
-        case .loop:     quickLoopState.hotkeyTapped()
+        case .loop:     if features.loops { quickLoopState.hotkeyTapped() }
         case .midi:     isExternalSynth.toggle()
-        case .playStop: quickLoopState.toggleRunning()
+        case .playStop: if features.loops { quickLoopState.toggleRunning() }
         }
     }
 }

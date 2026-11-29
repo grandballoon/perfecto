@@ -12,13 +12,13 @@ struct SetupPanel: View {
     var body: some View {
         @Bindable var state = state
         VStack(alignment: .leading, spacing: 24) {
-            playSurfaceSection
+            if state.features.playSurfaces.count > 1 { playSurfaceSection }
 
             if state.playSurface == .chordKeys { chordLayoutSection }
 
             keyStripSection
 
-            keySlideSection
+            if state.features.keySlide { keySlideSection }
 
             choiceSection("COMPASS ORDER",
                           detail: "Which two of each kind of step the compass offers, near and far: up adds a tone, right raises one, left lowers one, down takes one away. Theory: in the key first, then the chord's own next tone (its 7th, then its 9th). Common: the chords played most first (7, maj7, min7, sus4, add9, 6), in the key or not.") {
@@ -39,12 +39,14 @@ struct SetupPanel: View {
                 }
             }
 
-            pianoSection
+            if state.features.piano { pianoSection }
 
             // Where there is a keyboard to play: the Mac.
-            if ProcessInfo.processInfo.isMacCatalystApp { KeyboardMapEditor(keyboard: state.keyboard) }
+            if state.features.keyboard && ProcessInfo.processInfo.isMacCatalystApp {
+                KeyboardMapEditor(keyboard: state.keyboard)
+            }
             // While there is a controller to play.
-            if let controller = state.gamepad.controller {
+            if state.features.gamepad, let controller = state.gamepad.controller {
                 KeyboardMapEditor(gamepad: state.gamepad, named: controller)
             }
         }
@@ -56,7 +58,7 @@ struct SetupPanel: View {
         VStack(alignment: .leading, spacing: 10) {
             SidePanelSectionLabel("PLAY")
             VStack(spacing: 8) {
-                ForEach(PlaySurface.allCases, id: \.self) { surface in
+                ForEach(state.features.playSurfaces, id: \.self) { surface in
                     choiceRow(surface.displayName, detail: surface.detail,
                               isSelected: state.playSurface == surface) {
                         state.playSurface = surface
@@ -105,7 +107,7 @@ struct SetupPanel: View {
         VStack(alignment: .leading, spacing: 10) {
             SidePanelSectionLabel("CHORD LAYOUT")
             VStack(spacing: 8) {
-                ForEach(ChordGridLayout.allCases, id: \.self) { layout in
+                ForEach(state.features.chordLayouts, id: \.self) { layout in
                     chordLayoutRow(layout)
                 }
             }
@@ -132,9 +134,9 @@ struct SetupPanel: View {
                 .font(.system(size: 11, design: .monospaced))
                 .foregroundStyle(Color(white: 0.3))
                 .fixedSize(horizontal: false, vertical: true)
-            if CenterSurface.allCases.count > 1 {
+            if state.features.centerSurfaces.count > 1 {
                 Picker("Middle", selection: $state.centerSurface) {
-                    ForEach(CenterSurface.allCases, id: \.self) { surface in
+                    ForEach(state.features.centerSurfaces, id: \.self) { surface in
                         Text(surface.displayName).tag(surface)
                     }
                 }
