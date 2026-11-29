@@ -142,6 +142,23 @@ enum SteelNeck {
     }
 }
 
+/// How a note on the neck stands to the key: its tonic, another of its
+/// notes, or outside it. The neck's names are marked by it, so the key's
+/// shapes can be read across the strings in any tuning.
+enum SteelNoteMark: Equatable, Sendable {
+    case tonic
+    case inKey
+    case outside
+
+    init(note: Int, in key: Key) {
+        if note % 12 == key.root.rawValue {
+            self = .tonic
+        } else {
+            self = key.has(note) ? .inKey : .outside
+        }
+    }
+}
+
 /// What the fingers on the steel do to its strings, as data for the shell
 /// to sound.
 enum SteelEffect: Equatable, Sendable {

@@ -58,7 +58,8 @@ struct SteelView: View {
         GeometryReader { geo in
             let board = SteelBoard(size: geo.size, flipsStrings: steel.flipsStrings)
             ZStack {
-                SteelNeckDrawing(board: board, playing: steel.steel)
+                SteelNeckDrawing(board: board, playing: steel.steel,
+                                 namesIn: steel.showsNotes ? state.homeKey : nil)
                 SteelTouchLayer(board: board, steel: steel)
             }
         }
@@ -68,11 +69,14 @@ struct SteelView: View {
 }
 
 /// The neck drawn: the wood, the fret wires and the nut, the marks between
-/// the wires, the strings, thicker the lower, and a glow where each string
-/// is being played, with its note's name.
+/// the wires, the strings, thicker the lower, the notes named on every
+/// fret if they are shown, and a glow where each string is being played,
+/// with its note's name.
 private struct SteelNeckDrawing: View {
     let board: SteelBoard
     let playing: Steel
+    /// The key the frets' names are marked in; nil leaves them unnamed.
+    let namesIn: Key?
 
     private static let wood = Color(red: 0.165, green: 0.122, blue: 0.078)
     private static let wire = Color(white: 0.75)
@@ -90,6 +94,7 @@ private struct SteelNeckDrawing: View {
             drawMarks(in: &context)
             drawWires(in: &context)
             drawStrings(in: &context)
+            if let namesIn { drawNames(in: &context, key: namesIn) }
             drawFingers(in: &context)
         }
     }
@@ -132,6 +137,49 @@ private struct SteelNeckDrawing: View {
             let isSounding = playing.sounding[string] != nil
             context.stroke(path, with: .color(isSounding ? Self.glow.opacity(0.9) : Self.string),
                            lineWidth: 1 + Self.gauges[string] * 2)
+        }
+    }
+
+    /// Each string's note at each fret, on the fret's wire where the note
+    /// is played, in a chip that hides the wire and the string under it:
+    /// the key's tonic in orange, its other notes in white and the rest
+    /// dim. The open strings' are against the nut, and the last fret's
+    /// inside the neck's end.
+    private func drawNames(in context: inout GraphicsContext, key: Key) {
+        let lane = board.width / CGFloat(SteelNeck.stringCount)
+        let size = min(lane * 0.3, 11)
+        let chip = CGSize(width: size * 2.1, height: size * 1.45)
+        // Along the neck, the chip is never wider than the narrowest gap.
+        let narrowest = CGFloat(SteelNeck.wires[SteelNeck.fretCount] - SteelNeck.wires[SteelNeck.fretCount - 1])
+            * board.length
+        let along = min(chip.width, narrowest - 2)
+        let chipSize = board.axis == .horizontal ? CGSize(width: along, height: chip.height)
+                                                 : CGSize(width: chip.height, height: along)
+        let reach = Double(along / 2 / board.length)
+        for (string, open) in playing.tuning.strings.enumerated() {
+            let across = SteelNeck.across(ofString: string)
+            for fret in 0...SteelNeck.fretCount {
+                let note = open + fret
+                let place = min(max(SteelNeck.wires[fret], reach), 1 - reach)
+                let center = board.point(along: place, across: across)
+                let mark = SteelNoteMark(note: note, in: key)
+                let rect = CGRect(x: center.x - chipSize.width / 2, y: center.y - chipSize.height / 2,
+                                  width: chipSize.width, height: chipSize.height)
+                context.fill(Path(roundedRect: rect, cornerRadius: 3), with: .color(Self.wood.opacity(0.92)))
+                let name = Text(PitchClass(rawValue: note % 12)!.name)
+                    .font(.system(size: size, weight: mark == .outside ? .regular : .semibold,
+                                  design: .monospaced))
+                    .foregroundStyle(Self.color(of: mark))
+                context.draw(name, at: center)
+            }
+        }
+    }
+
+    private static func color(of mark: SteelNoteMark) -> Color {
+        switch mark {
+        case .tonic:   return .orange
+        case .inKey:   return Color(white: 0.92)
+        case .outside: return Color(white: 0.42)
         }
     }
 

@@ -89,6 +89,8 @@ enum LogEvent {
     case steel_tuned(tuning: String)
     /// The steel's strings were drawn the other way across its neck.
     case steel_strings_flipped(isOn: Bool)
+    /// The steel's frets were named with their notes, or no longer.
+    case steel_notes_shown(isOn: Bool)
     /// A string of the lap steel was struck, the highest being 0.
     case steel_string_struck(string: Int, note: Int)
     case chord_button_pressed(degree: Int, key: String, color: String, resultingNotes: [Int])
@@ -362,6 +364,9 @@ extension LogEvent: Encodable {
             try c.encode(tuning, forKey: Key("tuning"))
         case let .steel_strings_flipped(isOn):
             try c.encode("steel_strings_flipped", forKey: Key("type"))
+            try c.encode(isOn, forKey: Key("isOn"))
+        case let .steel_notes_shown(isOn):
+            try c.encode("steel_notes_shown", forKey: Key("type"))
             try c.encode(isOn, forKey: Key("isOn"))
         case let .steel_string_struck(string, note):
             try c.encode("steel_string_struck", forKey: Key("type"))

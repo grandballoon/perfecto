@@ -208,3 +208,15 @@ struct SteelBoardTests {
         #expect(SteelBoard(size: size).point(along: 1, across: 1).y == 800)
     }
 }
+
+@Suite("SteelNoteMark")
+struct SteelNoteMarkTests {
+
+    @Test func a_note_is_the_keys_tonic_another_of_its_notes_or_outside_it() {
+        let key = Key(root: .G, scale: .major)
+        #expect(SteelNoteMark(note: 43, in: key) == .tonic)    // G2
+        #expect(SteelNoteMark(note: 67, in: key) == .tonic)    // G4
+        #expect(SteelNoteMark(note: 54, in: key) == .inKey)    // F#3
+        #expect(SteelNoteMark(note: 53, in: key) == .outside)  // F3
+    }
+}

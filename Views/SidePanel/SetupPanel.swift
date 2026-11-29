@@ -67,10 +67,23 @@ struct SetupPanel: View {
         }
     }
 
-    /// The lap steel's own settings: which way across its strings are.
+    /// The lap steel's own settings: whether its frets are named, and
+    /// which way across its strings are.
     private var steelOptions: some View {
         @Bindable var steel = state.steel
         return VStack(alignment: .leading, spacing: 10) {
+            Toggle(isOn: $steel.showsNotes) {
+                Text("Name the notes")
+                    .font(.system(size: 15, design: .monospaced))
+                    .foregroundStyle(.white)
+            }
+            .tint(.orange)
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color(white: 0.10)))
+            Text("Every fret of every string named with its note, on the wire where it is played. The key chosen on the Key page marks them: its tonic orange, its other notes white, and the notes outside it dim, so its shapes can be seen across the strings in any tuning.")
+                .font(.system(size: 11, design: .monospaced))
+                .foregroundStyle(Color(white: 0.3))
+                .fixedSize(horizontal: false, vertical: true)
             Toggle(isOn: $steel.flipsStrings) {
                 Text("Flip the strings")
                     .font(.system(size: 15, design: .monospaced))

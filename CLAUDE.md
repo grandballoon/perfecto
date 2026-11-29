@@ -162,7 +162,7 @@ A finger takes the string whose lane it comes down in and keeps it wherever it g
 Each string is one voice: the finger that came down last plays it, and lifting it hands the string to the finger beneath, which it slides to.
 `Steel` is the pure core (fingers in, `SteelEffect`s out) and `SteelState` its shell, which sounds them as notes on the steel's own sinks (`steelSinks`: the kernel and the piano's `steel` line), in the keys' sound with the effects as set; no mode knows of it.
 Its notes are heard and not sent, since the MIDI the app sends cannot say a slide, so with MIDI on the steel is silent, and the loops do not record it.
-While it has the screen the chord keys and the compass play nothing, the keyboard's and a controller's included (`playsChordKeys`); the tuning is a swipe field beside the sound (`SteelTuningField`), and Setup can flip the strings across the neck, the highest at the bottom (`SteelState.flipsStrings`, read by `SteelBoard`).
+While it has the screen the chord keys and the compass play nothing, the keyboard's and a controller's included (`playsChordKeys`); the tuning is a swipe field beside the sound (`SteelTuningField`), Setup can name every fret with its note, marked by the key (`SteelState.showsNotes`, `SteelNoteMark`: the tonic, the key's notes, the rest), and it can flip the strings across the neck, the highest at the bottom (`SteelState.flipsStrings`, read by `SteelBoard`).
 
 **The effect strip switches the effects while playing.**
 It is a row on the play screen, under the key strip (`EffectStrip`): a field for each effect that is on, changed by a swipe (`SwipeField`) through the effects no other field has, from off: Arpeggio 1, Arpeggio 2, the chorus, the reverb, the delay and the vocoder (`EffectChoice`).

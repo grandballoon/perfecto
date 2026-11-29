@@ -43,6 +43,16 @@ final class SteelState {
         }
     }
 
+    /// Whether every fret of every string is named with its note, marked
+    /// by how it stands to the key (`SteelNoteMark`). It changes nothing
+    /// that sounds.
+    var showsNotes = true {
+        didSet {
+            guard showsNotes != oldValue else { return }
+            logger?.log(.steel_notes_shown(isOn: showsNotes))
+        }
+    }
+
     /// Whether the steel is on screen. Off it, nothing of its sounds.
     var isShown = false {
         didSet { if !isShown { liftAll() } }
