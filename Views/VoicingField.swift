@@ -81,6 +81,8 @@ struct KeyVoicingField: View {
 struct KeepSwitch: View {
     let label: String
     @Binding var keeps: Bool
+    /// How many times its height it is wide: square to start with.
+    var widthRatio: CGFloat = 1
 
     var body: some View {
         Button { keeps.toggle() } label: {
@@ -88,7 +90,7 @@ struct KeepSwitch: View {
                 .font(.system(size: 12, weight: .bold))
                 .foregroundStyle(keeps ? Color.orange : Color(white: 0.5))
                 .frame(maxHeight: .infinity)
-                .aspectRatio(1, contentMode: .fit)
+                .aspectRatio(widthRatio, contentMode: .fit)
                 .background(
                     RoundedRectangle(cornerRadius: 6)
                         .fill(Color(white: 0.12))

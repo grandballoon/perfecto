@@ -51,4 +51,18 @@ struct StepCompassGridTests {
             #expect(StepCompassGrid.target(at: CGPoint(x: frame.midX, y: frame.midY), in: size) == nil)
         }
     }
+
+    /// Without the corners' switches, the pin is twice as wide as it is
+    /// tall, in the middle of the empty bottom trailing corner: off every
+    /// place, and clear of the compass's edges.
+    @Test(arguments: [CGSize(width: 260, height: 200), CGSize(width: 350, height: 250)])
+    func the_pin_is_wide_and_in_the_middle_of_its_corner(size: CGSize) {
+        let pin = StepCompassSurface.pinFrame(side: 34, in: size)
+        let corner = StepCompassGrid.frame(of: .bottomTrailing, in: size)
+        #expect(pin.width == 2 * pin.height)
+        #expect(corner.contains(pin))
+        #expect(abs(pin.midX - corner.midX) < 0.001 && abs(pin.midY - corner.midY) < 0.001)
+        #expect(pin.maxX < size.width && pin.maxY < size.height)
+        #expect(StepCompassGrid.target(at: CGPoint(x: pin.midX, y: pin.midY), in: size) == nil)
+    }
 }

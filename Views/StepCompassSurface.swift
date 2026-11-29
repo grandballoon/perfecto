@@ -98,8 +98,20 @@ struct StepCompassSurface: View {
     static let portraitHeight: CGFloat = 250
 
     /// Whether the corners hold the compass's switches; without them, the
-    /// pin is a small switch in the bottom trailing corner.
+    /// pin is a switch twice as wide as it is tall in the middle of the
+    /// bottom trailing corner, clear of the screen's edges.
     var hasCorners = false
+
+    /// How many times its height the pin is wide, without the corners.
+    static let pinWidthRatio: CGFloat = 2
+
+    /// Where the pin is in a compass of `size`, without the corners: its
+    /// height `side`, in the middle of the bottom trailing corner.
+    static func pinFrame(side: CGFloat, in size: CGSize) -> CGRect {
+        let corner = StepCompassGrid.frame(of: .bottomTrailing, in: size)
+        let width = side * pinWidthRatio
+        return CGRect(x: corner.midX - width / 2, y: corner.midY - side / 2, width: width, height: side)
+    }
 
     @Environment(PerformanceState.self) private var state
 
@@ -171,9 +183,11 @@ struct StepCompassSurface: View {
                     }
                 } else {
                     @Bindable var state = state
-                    KeepSwitch(label: "Keep the compass's color", keeps: $state.keepsCompassColor)
-                        .frame(height: keepSide)
-                        .offset(x: geo.size.width - keepSide, y: geo.size.height - keepSide)
+                    let pin = Self.pinFrame(side: keepSide, in: geo.size)
+                    KeepSwitch(label: "Keep the compass's color", keeps: $state.keepsCompassColor,
+                               widthRatio: Self.pinWidthRatio)
+                        .frame(width: pin.width, height: pin.height)
+                        .offset(x: pin.minX, y: pin.minY)
                 }
             }
         }
