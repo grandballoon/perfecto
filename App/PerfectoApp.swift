@@ -26,6 +26,9 @@ struct PerfectoApp: App {
             piano: piano,
             // Score practice plays the score on the same audio and MIDI.
             practiceSinks: [output.sink, midi],
+            // The steel's notes slide, which the MIDI the app sends has no
+            // way to say, so they are heard and not sent.
+            steelSinks: [output.sink, piano.line(.steel)],
             liveSound: keys,
             output:  output,
             micGate: MicrophonePermissionGate(logger: logger),

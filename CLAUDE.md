@@ -156,6 +156,14 @@ A step's chord is its tones above the root (`ChordTones`, `ChordColor.tones`), n
 `PerformanceState` works the color out when a chord starts (`color(for:)`), so the modes, loops and sinks get the chord as played and know nothing of the compass; ChordLink v1 has no field for it and announces a release.
 Its pin (`keepsCompassColor`, off to start with) says whether a place is played, a step from the plain chord while a finger is on it, or kept: then each tap is a step from the last (`compassWalk`, `StepCompass.walk`), which every degree takes as its own (two adds are G9 on V and Dm9 on ii), until the middle clears it.
 
+**The lap steel is the play screen's other surface.**
+Setup's Play choice (`PerformanceState.playSurface`, a `PlaySurface`) gives the screen the chord keys and the compass, or the lap steel (`SteelView`), the Velosteel app's fretboard: six strings in an open tuning (`SteelTuning`: Open D, E, G and C6) across 22 frets spaced as a real neck's are (`SteelNeck`, which the neck is drawn and read by).
+A finger takes the string whose lane it comes down in and keeps it wherever it goes, and the string's pitch is exactly where the finger is along the neck: struck at the nearest fret and bent from there, so a slide is one note sliding.
+Each string is one voice: the finger that came down last plays it, and lifting it hands the string to the finger beneath, which it slides to.
+`Steel` is the pure core (fingers in, `SteelEffect`s out) and `SteelState` its shell, which sounds them as notes on the steel's own sinks (`steelSinks`: the kernel and the piano's `steel` line), in the keys' sound with the effects as set; no mode knows of it.
+Its notes are heard and not sent, since the MIDI the app sends cannot say a slide, so with MIDI on the steel is silent, and the loops do not record it.
+While it has the screen the chord keys and the compass play nothing, the keyboard's and a controller's included (`playsChordKeys`); the tuning is a swipe field beside the sound (`SteelTuningField`).
+
 **The effect strip switches the effects while playing.**
 It is a row on the play screen, under the key strip (`EffectStrip`): a field for each effect that is on, changed by a swipe (`SwipeField`) through the effects no other field has, from off: Arpeggio 1, Arpeggio 2, the chorus, the reverb, the delay and the vocoder (`EffectChoice`).
 There is one field to start with, and the + at the end of the row adds another, so the row is as short as what is on and several effects can still be on together.
@@ -313,6 +321,7 @@ App registers as a virtual MIDI source named "Perfecto". Channel 1, velocity 100
 - The octave: a chord layout of a piano's twelve keys, each the root of a chord, with the notes outside the key borrowed from its parallel modes
 - The key strip: the key on the play screen, changed by a swipe, and the octave and the inversion as one field, set or played by a finger that moves along it and across it
 - The sound field: the keys' sound beside the note display, changed by a swipe
+- The lap steel: the play screen's other surface, six strings in an open tuning across 22 frets, each a note that slides with its finger
 - The step compass: the one color surface, the colors one step from the chord held (a tone added, raised, lowered or taken away), its places the same before a chord is struck as after, and a finger sliding between them
 - The piano: 88 keys along the bottom of the screen, lit with the notes the keys and the loops are sounding
 - Score practice: the piano with the whole screen, a MIDI file or MusicXML score, each hand cut into runs, and the runs watched on the keys as the score plays on the app's own sound, once or on repeat

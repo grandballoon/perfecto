@@ -64,6 +64,14 @@ extension SpecScreen {
             state.press(.degree(.ii))
         },
         SpecScreen(name: "play-chord-held") { $0.press(.degree(.V)) },
+        SpecScreen(name: "play-steel") { $0.playSurface = .steel },
+        SpecScreen(name: "play-steel-held") { state in
+            // The bar across the fifth fret, and a finger sliding up the
+            // highest string past it.
+            state.playSurface = .steel
+            for string in 1...3 { state.steel.down(string, on: string, at: 5) }
+            state.steel.down(0, on: 0, at: 7.4)
+        },
         SpecScreen(name: "play-key-zones") {
             $0.effects.zones.count = 3
             $0.effects.zones.isOn = true

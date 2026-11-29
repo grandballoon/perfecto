@@ -83,6 +83,12 @@ enum LogEvent {
     case key_assistance_switched(assistance: String)
     /// The hand the edge layout is laid out for was switched.
     case handedness_switched(hand: String)
+    /// What the play screen is played by was switched (e.g. "Lap steel").
+    case play_surface_switched(surface: String)
+    /// The lap steel was tuned (e.g. "Open G").
+    case steel_tuned(tuning: String)
+    /// A string of the lap steel was struck, the highest being 0.
+    case steel_string_struck(string: Int, note: Int)
     case chord_button_pressed(degree: Int, key: String, color: String, resultingNotes: [Int])
     case chord_played(notes: [Int], source: ChordSource)
     case chord_stopped(notes: [Int], source: ChordSource)
@@ -346,6 +352,16 @@ extension LogEvent: Encodable {
         case let .handedness_switched(hand):
             try c.encode("handedness_switched", forKey: Key("type"))
             try c.encode(hand, forKey: Key("hand"))
+        case let .play_surface_switched(surface):
+            try c.encode("play_surface_switched", forKey: Key("type"))
+            try c.encode(surface, forKey: Key("surface"))
+        case let .steel_tuned(tuning):
+            try c.encode("steel_tuned", forKey: Key("type"))
+            try c.encode(tuning, forKey: Key("tuning"))
+        case let .steel_string_struck(string, note):
+            try c.encode("steel_string_struck", forKey: Key("type"))
+            try c.encode(string, forKey: Key("string"))
+            try c.encode(note, forKey: Key("note"))
         case let .key_changed(key):
             try c.encode("key_changed", forKey: Key("type"))
             try c.encode(key, forKey: Key("key"))

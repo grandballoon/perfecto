@@ -64,6 +64,28 @@ enum CenterSurface: CaseIterable {
     }
 }
 
+/// What the play screen is played by: the chord keys, with the compass
+/// that colors their chords, or the lap steel (`SteelState`), whose strings
+/// are played note by note and slid along its neck.
+enum PlaySurface: CaseIterable {
+    case chordKeys
+    case steel
+
+    var displayName: String {
+        switch self {
+        case .chordKeys: return "Chord keys"
+        case .steel:     return "Lap steel"
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .chordKeys: return "The seven chords of the key, in the chord layout chosen below, colored by the step compass."
+        case .steel:     return "Six strings in an open tuning across a neck of 22 frets. A finger stays on the string it comes down on and slides the note along the neck, between the frets too. Its notes have the keys' sound and the effects as set; the loops do not record them, and with MIDI on they are not heard."
+        }
+    }
+}
+
 extension Handedness {
     var displayName: String {
         switch self {
@@ -216,6 +238,22 @@ final class PerformanceState {
             compassCleared()
         }
     }
+    /// What the play screen is played by (`PlaySurface`). The surface left
+    /// lets go of whatever it held.
+    var playSurface = PlaySurface.chordKeys {
+        didSet {
+            guard playSurface != oldValue else { return }
+            logger?.log(.play_surface_switched(surface: playSurface.displayName))
+            if playSurface != .chordKeys {
+                keyboard.releaseAll()
+                gamepad.releaseAll()
+                release(heldKeys)
+                letGoOfHeldColor()
+                releaseVoicing()
+            }
+            steel.isShown = playSurface == .steel
+        }
+    }
     /// Whether the play screen has the key strip (`KeyStrip`): the key and
     /// the voicing.
     var showsKeyStrip = true
@@ -323,6 +361,8 @@ final class PerformanceState {
     let micSample: MicSampleState
     /// Whether the app may use the mic, for the sample and the vocoder.
     let micAccess: MicAccess
+    /// The lap steel, the play screen's other surface (`PlaySurface`).
+    let steel: SteelState
 
     private let sink:   any ChordEventSink
     /// Hears the chord that is held, whole (ChordLink).
@@ -368,7 +408,8 @@ final class PerformanceState {
     /// and `gamepad` a game controller and its.
     /// `piano` is the piano whose lines the sinks above were made with
     /// (`PianoState.line`); without one the piano stays dark.
-    /// `practiceSinks` are what score practice plays its score on.
+    /// `practiceSinks` are what score practice plays its score on, and
+    /// `steelSinks` what the lap steel's strings sound on.
     init(sink: any ChordEventSink,
          chordListener: (any ChordEventSink)? = nil,
          layerSink: (() -> any ChordEventSink)? = nil,
@@ -379,6 +420,7 @@ final class PerformanceState {
          piano: PianoState? = nil,
          scoreLibrary: ScoreLibrary? = nil,
          practiceSinks: [any NoteSink] = [],
+         steelSinks: [any NoteSink] = [],
          liveSound: (any SoundControl & EffectsControl)? = nil,
          output: AudioOutput? = nil,
          micGate: any PermissionGate = NoopPermissionGate(),
@@ -408,6 +450,7 @@ final class PerformanceState {
         self.quickLoopState = QuickLoopState(logger: logger)
         self.micAccess = MicAccess(gate: micGate)
         self.micSample = MicSampleState(recorder: output?.sampleRecorder, access: micAccess)
+        self.steel = SteelState(sinks: steelSinks, clock: clock, logger: logger)
         self.tempoListener = tempoListener
         self.clock.bpm = bpm
         tempoListener?.setTempo(bpm)
@@ -426,6 +469,7 @@ final class PerformanceState {
         self.quickLoopState.host = self
         self.keyboard.host = self
         self.gamepad.host = self
+        self.steel.host = self
         // A sample just recorded is what the keys play next.
         self.micSample.onRecorded = { [weak self] in self?.setSynthPreset(.micSample) }
         attach(sequencerState)
@@ -493,7 +537,7 @@ final class PerformanceState {
     // lifting it hands the chord back to the press beneath it.
 
     func press(_ key: ChordKey) {
-        guard !isPractising, !isSilent(key) else { return }
+        guard playsChordKeys, !isSilent(key) else { return }
         heldKeys.append(key)
         followSlide()
         mode.onButtonDown(key: key, state: self)
@@ -593,6 +637,7 @@ final class PerformanceState {
         release(heldKeys)
         letGoOfHeldColor()
         releaseVoicing()
+        steel.liftAll()
         quickLoopState.stop()
         practice.stop()
         output?.isInBackground = true
@@ -612,7 +657,7 @@ final class PerformanceState {
     /// from the plain chord until it lifts (`compassLifted`), the latest
     /// place if several are down; kept, it is one more step of the walk.
     func compassPressed(_ place: CompassPlace) {
-        guard !isPractising, placesSound([place]) else { return }
+        guard playsChordKeys, placesSound([place]) else { return }
         tableTones = nil
         if keepsCompassColor {
             compassWalk.append(place)
@@ -635,7 +680,7 @@ final class PerformanceState {
     /// its places play on top of the walk kept, every step of the path at
     /// once, whether the compass keeps or not.
     func treeHeld(_ path: [CompassPlace]) {
-        guard !isPractising, path != heldPath || tableTones != nil, placesSound(path) else { return }
+        guard playsChordKeys, path != heldPath || tableTones != nil, placesSound(path) else { return }
         tableTones = nil
         heldPath = path
         compassColorChanged()
@@ -659,7 +704,7 @@ final class PerformanceState {
     /// chord is held, until the finger lifts or, kept, until another is
     /// chosen or the table is cleared.
     func tablePressed(_ quality: ChordTones) {
-        guard !isPractising, quality != tableTones, qualitySounds(quality) else { return }
+        guard playsChordKeys, quality != tableTones, qualitySounds(quality) else { return }
         heldPath = []
         compassWalk = []
         tableTones = quality
@@ -917,6 +962,11 @@ extension PerformanceState: KeyboardHost {
     /// the play screen, so the keys and the compass play nothing and the
     /// play/stop key plays the score, not the loops.
     var isPractising: Bool { piano.isOn && piano.isExpanded }
+    /// Whether the chord keys and the compass play: the play screen has
+    /// them, and score practice is not over it. The keyboard's and a
+    /// controller's presses are theirs, so they play nothing either while
+    /// the lap steel has the screen.
+    var playsChordKeys: Bool { !isPractising && playSurface == .chordKeys }
 
     func tap(_ button: KeyboardButton) {
         if isPractising {
@@ -932,4 +982,8 @@ extension PerformanceState: KeyboardHost {
         case .playStop: quickLoopState.toggleRunning()
         }
     }
+}
+
+extension PerformanceState: SteelHost {
+    var steelSound: NoteSound { NoteSound(preset: synthPreset, effects: effects.asSet) }
 }

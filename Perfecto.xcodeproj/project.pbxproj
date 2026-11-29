@@ -118,9 +118,14 @@
 		E7E000000000000000000016 /* SetupPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E000000000000000000015 /* SetupPanel.swift */; };
 		E7E000000000000000000022 /* KeyZonesMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E000000000000000000021 /* KeyZonesMap.swift */; };
 		E7E100000000000000000002 /* PianoState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E100000000000000000001 /* PianoState.swift */; };
+		5EE100000000000000000004 /* SteelState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE100000000000000000003 /* SteelState.swift */; };
+		5EE100000000000000000002 /* Steel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE100000000000000000001 /* Steel.swift */; };
 		E7E100000000000000000004 /* PianoKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E100000000000000000003 /* PianoKeys.swift */; };
 		E7E100000000000000000006 /* PianoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E100000000000000000005 /* PianoView.swift */; };
+		5EE100000000000000000006 /* SteelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE100000000000000000005 /* SteelView.swift */; };
 		E7E100000000000000000008 /* PianoStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E100000000000000000007 /* PianoStateTests.swift */; };
+		5EE100000000000000000010 /* SteelStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE100000000000000000009 /* SteelStateTests.swift */; };
+		5EE100000000000000000008 /* SteelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE100000000000000000007 /* SteelTests.swift */; };
 		E7E10000000000000000000A /* PianoKeysTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E100000000000000000009 /* PianoKeysTests.swift */; };
 		E7E10000000000000000000C /* PianoTouches.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E10000000000000000000B /* PianoTouches.swift */; };
 		E7F000000000000000000002 /* Arpeggiator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F000000000000000000001 /* Arpeggiator.swift */; };
@@ -335,9 +340,14 @@
 		E7E000000000000000000015 /* SetupPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupPanel.swift; sourceTree = "<group>"; };
 		E7E000000000000000000021 /* KeyZonesMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyZonesMap.swift; sourceTree = "<group>"; };
 		E7E100000000000000000001 /* PianoState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PianoState.swift; sourceTree = "<group>"; };
+		5EE100000000000000000003 /* SteelState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteelState.swift; sourceTree = "<group>"; };
+		5EE100000000000000000001 /* Steel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Steel.swift; sourceTree = "<group>"; };
 		E7E100000000000000000003 /* PianoKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PianoKeys.swift; sourceTree = "<group>"; };
 		E7E100000000000000000005 /* PianoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PianoView.swift; sourceTree = "<group>"; };
+		5EE100000000000000000005 /* SteelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteelView.swift; sourceTree = "<group>"; };
 		E7E100000000000000000007 /* PianoStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PianoStateTests.swift; sourceTree = "<group>"; };
+		5EE100000000000000000009 /* SteelStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteelStateTests.swift; sourceTree = "<group>"; };
+		5EE100000000000000000007 /* SteelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteelTests.swift; sourceTree = "<group>"; };
 		E7E100000000000000000009 /* PianoKeysTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PianoKeysTests.swift; sourceTree = "<group>"; };
 		E7E10000000000000000000B /* PianoTouches.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PianoTouches.swift; sourceTree = "<group>"; };
 		E7F000000000000000000001 /* Arpeggiator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Arpeggiator.swift; sourceTree = "<group>"; };
@@ -487,6 +497,8 @@
 				E7F000000000000000000007 /* EffectsState.swift */,
 				CA5500000000000000000001 /* KeyAssistance.swift */,
 				E7E100000000000000000001 /* PianoState.swift */,
+				5EE100000000000000000003 /* SteelState.swift */,
+				5EE100000000000000000001 /* Steel.swift */,
 				E7F500000000000000000011 /* ScorePracticeState.swift */,
 				E7F50000000000000000000F /* ScoreLibrary.swift */,
 				E7C1000000000000000000A3 /* KeyboardState.swift */,
@@ -637,6 +649,7 @@
 				6B997445A9C3FF55AD7DB863 /* Sheets */,
 				E7E000000000000000000011 /* SidePanel */,
 				E7E100000000000000000005 /* PianoView.swift */,
+				5EE100000000000000000005 /* SteelView.swift */,
 				E7F5000000000000000000B1 /* PracticeOverview.swift */,
 				E7F5000000000000000000D3 /* PracticeFlags.swift */,
 				E7F500000000000000000013 /* ScorePracticeView.swift */,
@@ -877,6 +890,8 @@
 				E7F000000000000000000013 /* EffectsStateTests.swift */,
 				E7D1000000000000000000A5 /* EffectSlotsTests.swift */,
 				E7E100000000000000000007 /* PianoStateTests.swift */,
+				5EE100000000000000000009 /* SteelStateTests.swift */,
+				5EE100000000000000000007 /* SteelTests.swift */,
 				E7F500000000000000000017 /* ScorePracticeStateTests.swift */,
 				E7C1000000000000000000A9 /* KeyboardStateTests.swift */,
 				E7C1000000000000000000C7 /* GamepadStateTests.swift */,
@@ -1030,6 +1045,8 @@
 				E7F000000000000000000014 /* EffectsStateTests.swift in Sources */,
 				E7D1000000000000000000A6 /* EffectSlotsTests.swift in Sources */,
 				E7E100000000000000000008 /* PianoStateTests.swift in Sources */,
+				5EE100000000000000000010 /* SteelStateTests.swift in Sources */,
+				5EE100000000000000000008 /* SteelTests.swift in Sources */,
 				E7F500000000000000000018 /* ScorePracticeStateTests.swift in Sources */,
 				E7C1000000000000000000AA /* KeyboardStateTests.swift in Sources */,
 				E7C1000000000000000000C8 /* GamepadStateTests.swift in Sources */,
@@ -1084,6 +1101,7 @@
 				EE2200000000000000001100 /* PermissionGate.swift in Sources */,
 				EE2200000000000000001102 /* MicrophonePermissionGate.swift in Sources */,
 				E7E100000000000000000006 /* PianoView.swift in Sources */,
+				5EE100000000000000000006 /* SteelView.swift in Sources */,
 				E7F5000000000000000000B2 /* PracticeOverview.swift in Sources */,
 				E7F5000000000000000000D4 /* PracticeFlags.swift in Sources */,
 				E7F500000000000000000014 /* ScorePracticeView.swift in Sources */,
@@ -1173,6 +1191,8 @@
 				E7F000000000000000000008 /* EffectsState.swift in Sources */,
 				CA5500000000000000000002 /* KeyAssistance.swift in Sources */,
 				E7E100000000000000000002 /* PianoState.swift in Sources */,
+				5EE100000000000000000004 /* SteelState.swift in Sources */,
+				5EE100000000000000000002 /* Steel.swift in Sources */,
 				E7F500000000000000000012 /* ScorePracticeState.swift in Sources */,
 				E7F500000000000000000010 /* ScoreLibrary.swift in Sources */,
 				E7C1000000000000000000A4 /* KeyboardState.swift in Sources */,

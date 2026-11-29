@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The menu's Setup page: how the chord keys are laid out (and, for the
+/// The menu's Setup page: what the play screen is played by, how the chord
+/// keys are laid out (and, for the
 /// edge layout, for which hand), whether the play screen has the key
 /// strip, whether a finger's place on a chord key plays its brightness,
 /// how the compass orders and names its places, how the colors out of the
@@ -11,7 +12,9 @@ struct SetupPanel: View {
     var body: some View {
         @Bindable var state = state
         VStack(alignment: .leading, spacing: 24) {
-            chordLayoutSection
+            playSurfaceSection
+
+            if state.playSurface == .chordKeys { chordLayoutSection }
 
             keyStripSection
 
@@ -43,6 +46,22 @@ struct SetupPanel: View {
             // While there is a controller to play.
             if let controller = state.gamepad.controller {
                 KeyboardMapEditor(gamepad: state.gamepad, named: controller)
+            }
+        }
+    }
+
+    // MARK: – Play surface
+
+    private var playSurfaceSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SidePanelSectionLabel("PLAY")
+            VStack(spacing: 8) {
+                ForEach(PlaySurface.allCases, id: \.self) { surface in
+                    choiceRow(surface.displayName, detail: surface.detail,
+                              isSelected: state.playSurface == surface) {
+                        state.playSurface = surface
+                    }
+                }
             }
         }
     }
@@ -96,15 +115,21 @@ struct SetupPanel: View {
     }
 
     private func chordLayoutRow(_ layout: ChordGridLayout) -> some View {
-        let selected = state.chordGridLayout == layout
-        return Button {
+        choiceRow(layout.displayName, detail: layout.detail, isSelected: state.chordGridLayout == layout) {
             state.chordGridLayout = layout
-        } label: {
+        }
+    }
+
+    /// One of a list of choices, its name over what it does, filled while
+    /// it is the one chosen.
+    private func choiceRow(_ name: String, detail: String, isSelected selected: Bool,
+                           choose: @escaping () -> Void) -> some View {
+        Button(action: choose) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(layout.displayName)
+                Text(name)
                     .font(.system(size: 14, weight: .semibold, design: .monospaced))
                     .foregroundStyle(selected ? .black : .white)
-                Text(layout.detail)
+                Text(detail)
                     .font(.system(size: 11, design: .monospaced))
                     .foregroundStyle(selected ? Color.black.opacity(0.65) : Color(white: 0.45))
                     .multilineTextAlignment(.leading)

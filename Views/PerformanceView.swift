@@ -59,7 +59,9 @@ struct PerformanceView: View {
             let isLandscape = geo.size.width > geo.size.height
             ZStack {
                 Color.black.ignoresSafeArea()
-                if isLandscape {
+                if state.playSurface == .steel {
+                    steelLayout(isLandscape: isLandscape)
+                } else if isLandscape {
                     landscapeLayout(geo: geo)
                 } else {
                     portraitLayout(geo: geo)
@@ -242,7 +244,60 @@ struct PerformanceView: View {
     /// its voicing, and no more.
     private static let edgeKeyStripWidth: CGFloat = 260
 
+    // MARK: – Lap steel
+
+    /// The lap steel's screen: a band along the top with the menu button's
+    /// corner, the note display and the sound, the tuning and MIDI, and
+    /// under it the neck (`SteelView`), as large as what is left. Upright,
+    /// the tuning and MIDI are a row of their own under the display.
+    @ViewBuilder
+    private func steelLayout(isLandscape: Bool) -> some View {
+        if isLandscape {
+            VStack(spacing: 12) {
+                HStack(spacing: 8) {
+                    // Where the menu button lies, over the screen.
+                    Color.clear.frame(width: SidePanelLayout.buttonSize)
+                    displayAndSound
+                    SteelTuningField()
+                    midiChit
+                }
+                .frame(height: SidePanelLayout.buttonSize)
+                .padding(.top, SidePanelLayout.buttonTop)
+                SteelView()
+            }
+            .padding(.horizontal, SidePanelLayout.buttonLeading)
+            .padding(.bottom, Self.edgeMargin)
+        } else {
+            VStack(spacing: 0) {
+                displayAndSound
+                    .padding(.leading, 66)
+                    .padding(.trailing, 24)
+                    .padding(.top, 12)
+                HStack(spacing: 10) {
+                    SteelTuningField()
+                    Spacer(minLength: 0)
+                    midiChit
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 12)
+                SteelView()
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 40)
+            }
+        }
+    }
+
     // MARK: – Shared subviews
+
+    /// The MIDI switch, which says where the sound is made.
+    private var midiChit: some View {
+        @Bindable var state = state
+        return toggleButton(label: "MIDI", isOn: $state.isExternalSynth)
+            .frame(width: Self.midiChitWidth)
+            .hotkeyTip(.midi)
+    }
 
     /// The note display, and the sound field at its end, as tall as it is.
     private var displayAndSound: some View {
@@ -254,7 +309,7 @@ struct PerformanceView: View {
     }
 
     private var oledDisplay: some View {
-        Text(state.activeVoicingText)
+        Text(state.playSurface == .steel ? state.steel.text : state.activeVoicingText)
             .font(.system(size: 14, weight: .medium, design: .monospaced))
             .foregroundStyle(Color(red: 1, green: 0.65, blue: 0))
             .lineLimit(1)

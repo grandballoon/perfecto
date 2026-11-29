@@ -9,11 +9,14 @@ enum PianoSource: CaseIterable, Sendable {
     case keys
     /// The timeline's layers: the loops.
     case layers
+    /// The lap steel's strings.
+    case steel
 
     var displayName: String {
         switch self {
         case .keys:    return "Chord keys"
         case .layers:  return "Loops"
+        case .steel:   return "Lap steel"
         }
     }
 }

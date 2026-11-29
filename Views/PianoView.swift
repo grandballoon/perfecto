@@ -6,6 +6,7 @@ extension PianoSource {
         switch self {
         case .keys:    return .orange
         case .layers:  return Color(red: 0.35, green: 0.7, blue: 1)
+        case .steel:   return Color(red: 0.95, green: 0.85, blue: 0.55)
         }
     }
 }
