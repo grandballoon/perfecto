@@ -63,6 +63,26 @@ struct SetupPanel: View {
                     }
                 }
             }
+            if state.playSurface == .steel { steelOptions }
+        }
+    }
+
+    /// The lap steel's own settings: which way across its strings are.
+    private var steelOptions: some View {
+        @Bindable var steel = state.steel
+        return VStack(alignment: .leading, spacing: 10) {
+            Toggle(isOn: $steel.flipsStrings) {
+                Text("Flip the strings")
+                    .font(.system(size: 15, design: .monospaced))
+                    .foregroundStyle(.white)
+            }
+            .tint(.orange)
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color(white: 0.10)))
+            Text("Off, the highest string is at the top, as tab writes it. On, it is at the bottom, nearest you, as a guitar or a steel looks while you play it. Upright, the neck is turned a quarter, so the highest string is at the right, or with this on at the left.")
+                .font(.system(size: 11, design: .monospaced))
+                .foregroundStyle(Color(white: 0.3))
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

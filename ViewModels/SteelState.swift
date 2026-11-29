@@ -33,6 +33,16 @@ final class SteelState {
         }
     }
 
+    /// Whether the strings are drawn the other way across the neck
+    /// (`SteelBoard.flipsStrings`): on its side, the highest at the bottom,
+    /// nearest the player. It changes nothing that sounds.
+    var flipsStrings = false {
+        didSet {
+            guard flipsStrings != oldValue else { return }
+            logger?.log(.steel_strings_flipped(isOn: flipsStrings))
+        }
+    }
+
     /// Whether the steel is on screen. Off it, nothing of its sounds.
     var isShown = false {
         didSet { if !isShown { liftAll() } }

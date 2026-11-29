@@ -8,11 +8,15 @@ import UIKit
 ///
 /// The neck runs along the board's longer side, so it is as long as the
 /// screen lets it be however it is held. On its side, the nut is at the
-/// leading edge and the highest string at the top; upright, the board is
-/// that turned a quarter clockwise: the nut at the top and the highest
-/// string at the trailing edge.
+/// leading edge and the highest string at the top, as tab writes it;
+/// upright, the board is that turned a quarter clockwise: the nut at the
+/// top and the highest string at the trailing edge. Flipped
+/// (`flipsStrings`), the strings are the other way across, so on its side
+/// the highest string is at the bottom, nearest the player, as a guitar or
+/// a steel being played looks.
 struct SteelBoard: Equatable {
     let size: CGSize
+    var flipsStrings = false
 
     var axis: Axis { size.width >= size.height ? .horizontal : .vertical }
 
@@ -23,11 +27,13 @@ struct SteelBoard: Equatable {
         guard size.width > 0, size.height > 0 else { return (0, 0) }
         let right = Double(point.x / size.width)
         let down = Double(point.y / size.height)
-        return axis == .horizontal ? (right, down) : (down, 1 - right)
+        let (along, across) = axis == .horizontal ? (right, down) : (down, 1 - right)
+        return (along, flipsStrings ? 1 - across : across)
     }
 
     /// The point `along` and `across` the neck are.
     func point(along: Double, across: Double) -> CGPoint {
+        let across = flipsStrings ? 1 - across : across
         switch axis {
         case .horizontal: return CGPoint(x: size.width * along, y: size.height * across)
         case .vertical:   return CGPoint(x: size.width * (1 - across), y: size.height * along)
@@ -50,7 +56,7 @@ struct SteelView: View {
     var body: some View {
         let steel = state.steel
         GeometryReader { geo in
-            let board = SteelBoard(size: geo.size)
+            let board = SteelBoard(size: geo.size, flipsStrings: steel.flipsStrings)
             ZStack {
                 SteelNeckDrawing(board: board, playing: steel.steel)
                 SteelTouchLayer(board: board, steel: steel)
@@ -230,15 +236,27 @@ private final class SteelTouchView: UIView {
 struct SteelTuningField: View {
     @Environment(PerformanceState.self) private var state
 
-    static let width: CGFloat = 110
-    private static let tunings = SteelTuning.allCases
+    static let width: CGFloat = 124
+    private static let tunings = SteelTuning.Family.allCases.flatMap(\.tunings)
+    private static let sections = tuningSections()
 
     var body: some View {
         SwipeField(name: "TUNING", value: Self.tunings.firstIndex(of: state.steel.tuning) ?? 0,
                    range: 0...(Self.tunings.count - 1), textSize: 12,
+                   sections: Self.sections,
                    label: { Self.tunings[$0].displayName }) {
             state.steel.tuning = Self.tunings[$0]
         }
         .frame(width: Self.width)
+    }
+
+    /// Each family of tunings, over its run of `tunings`.
+    private static func tuningSections() -> [SwipeSection] {
+        var first = 0
+        return SteelTuning.Family.allCases.map { family in
+            let count = family.tunings.count
+            defer { first += count }
+            return SwipeSection(title: family.displayName, values: first...(first + count - 1))
+        }
     }
 }

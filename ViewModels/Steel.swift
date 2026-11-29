@@ -1,31 +1,79 @@
 import Foundation
 
-/// How the lap steel's six strings are tuned: each an open chord, so the
-/// bar laid straight across a fret plays a chord, as a steel is played.
-/// The strings are listed from the highest, which is drawn farthest from
-/// the player, to the lowest.
+/// How the steel's six strings are tuned: a guitar's tunings, the open
+/// tunings, in which the bar laid straight across a fret plays a chord, and
+/// a steel's own. The strings are listed from the highest to the lowest.
 enum SteelTuning: CaseIterable, Sendable {
+    case standard
+    case halfStepDown
+    case dropD
+    case dadgad
+    case allFourths
     case openD
     case openE
     case openG
+    case openA
+    case openC
+    case dobroG
     case c6
+
+    /// The tunings of a kind, which the tuning's list is grouped by.
+    enum Family: CaseIterable, Sendable {
+        case guitar
+        case open
+        case steel
+
+        var displayName: String {
+            switch self {
+            case .guitar: return "Guitar"
+            case .open:   return "Open"
+            case .steel:  return "Steel"
+            }
+        }
+
+        var tunings: [SteelTuning] { SteelTuning.allCases.filter { $0.family == self } }
+    }
+
+    var family: Family {
+        switch self {
+        case .standard, .halfStepDown, .dropD, .dadgad, .allFourths: return .guitar
+        case .openD, .openE, .openG, .openA, .openC:                 return .open
+        case .dobroG, .c6:                                           return .steel
+        }
+    }
 
     /// Each string's open note, a MIDI note, the highest string first.
     var strings: [Int] {
         switch self {
-        case .openD: return [62, 57, 54, 50, 45, 38]  // D4 A3 F#3 D3 A2 D2
-        case .openE: return [64, 59, 56, 52, 47, 40]  // E4 B3 G#3 E3 B2 E2
-        case .openG: return [62, 59, 55, 50, 47, 38]  // D4 B3 G3 D3 B2 D2
-        case .c6:    return [64, 60, 57, 52, 48, 43]  // E4 C4 A3 E3 C3 G2
+        case .standard:     return [64, 59, 55, 50, 45, 40]  // E4 B3 G3 D3 A2 E2
+        case .halfStepDown: return [63, 58, 54, 49, 44, 39]  // Eb4 Bb3 Gb3 Db3 Ab2 Eb2
+        case .dropD:        return [64, 59, 55, 50, 45, 38]  // E4 B3 G3 D3 A2 D2
+        case .dadgad:       return [62, 57, 55, 50, 45, 38]  // D4 A3 G3 D3 A2 D2
+        case .allFourths:   return [65, 60, 55, 50, 45, 40]  // F4 C4 G3 D3 A2 E2
+        case .openD:        return [62, 57, 54, 50, 45, 38]  // D4 A3 F#3 D3 A2 D2
+        case .openE:        return [64, 59, 56, 52, 47, 40]  // E4 B3 G#3 E3 B2 E2
+        case .openG:        return [62, 59, 55, 50, 43, 38]  // D4 B3 G3 D3 G2 D2
+        case .openA:        return [64, 61, 57, 52, 45, 40]  // E4 C#4 A3 E3 A2 E2
+        case .openC:        return [64, 60, 55, 48, 43, 36]  // E4 C4 G3 C3 G2 C2
+        case .dobroG:       return [62, 59, 55, 50, 47, 43]  // D4 B3 G3 D3 B2 G2
+        case .c6:           return [64, 60, 57, 52, 48, 43]  // E4 C4 A3 E3 C3 G2
         }
     }
 
     var displayName: String {
         switch self {
-        case .openD: return "Open D"
-        case .openE: return "Open E"
-        case .openG: return "Open G"
-        case .c6:    return "C6"
+        case .standard:     return "Standard"
+        case .halfStepDown: return "Eb standard"
+        case .dropD:        return "Drop D"
+        case .dadgad:       return "DADGAD"
+        case .allFourths:   return "All fourths"
+        case .openD:        return "Open D"
+        case .openE:        return "Open E"
+        case .openG:        return "Open G"
+        case .openA:        return "Open A"
+        case .openC:        return "Open C"
+        case .dobroG:       return "Dobro G"
+        case .c6:           return "C6"
         }
     }
 }

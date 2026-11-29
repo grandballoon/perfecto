@@ -81,7 +81,7 @@ enum PlaySurface: CaseIterable {
     var detail: String {
         switch self {
         case .chordKeys: return "The seven chords of the key, in the chord layout chosen below, colored by the step compass."
-        case .steel:     return "Six strings in an open tuning across a neck of 22 frets. A finger stays on the string it comes down on and slides the note along the neck, between the frets too. Its notes have the keys' sound and the effects as set; the loops do not record them, and with MIDI on they are not heard."
+        case .steel:     return "Six strings across a neck of 22 frets, in a guitar's tunings (standard, E♭, drop D, DADGAD, all fourths), an open tuning (D, E, G, A, C) or a steel's (Dobro G, C6), chosen by the tuning beside the sound. A finger stays on the string it comes down on and slides the note along the neck, between the frets too. Its notes have the keys' sound and the effects as set; the loops do not record them, and with MIDI on they are not heard."
         }
     }
 }

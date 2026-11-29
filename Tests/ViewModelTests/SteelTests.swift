@@ -1,3 +1,4 @@
+import CoreGraphics
 import Testing
 @testable import Perfecto
 
@@ -162,5 +163,48 @@ struct SteelTests {
         #expect(steel.tune(to: .c6) == [.mute(string: 0)])
         #expect(steel.down(2, on: 0, at: 0) == [.strike(string: 0, note: 64, bend: 0)])
         #expect(steel.tune(to: .c6).isEmpty)
+    }
+}
+
+@Suite("SteelTuning")
+struct SteelTuningTests {
+
+    @Test func standard_tuning_is_a_guitars() {
+        #expect(SteelTuning.standard.strings == [64, 59, 55, 50, 45, 40])  // E B G D A E
+        #expect(SteelTuning.dropD.strings.last == 38)
+    }
+
+    @Test func every_tuning_is_in_one_family_and_the_families_list_them_in_order() {
+        let listed = SteelTuning.Family.allCases.flatMap(\.tunings)
+        #expect(listed == SteelTuning.allCases)
+    }
+}
+
+@Suite("SteelBoard")
+struct SteelBoardTests {
+
+    private static let places: [(along: Double, across: Double)] = [(0, 0), (0.3, 0.2), (1, 1), (0.7, 0.9)]
+
+    @Test(arguments: [CGSize(width: 800, height: 300), CGSize(width: 300, height: 800)], [false, true])
+    func a_place_drawn_is_read_back_as_itself(size: CGSize, flips: Bool) {
+        let board = SteelBoard(size: size, flipsStrings: flips)
+        for place in Self.places {
+            let read = board.place(of: board.point(along: place.along, across: place.across))
+            #expect(abs(read.along - place.along) < 1e-9)
+            #expect(abs(read.across - place.across) < 1e-9)
+        }
+    }
+
+    @Test func on_its_side_the_highest_string_is_at_the_top_or_flipped_the_bottom() {
+        let size = CGSize(width: 800, height: 300)
+        #expect(SteelBoard(size: size).point(along: 0, across: 0) == CGPoint(x: 0, y: 0))
+        #expect(SteelBoard(size: size, flipsStrings: true).point(along: 0, across: 0) == CGPoint(x: 0, y: 300))
+    }
+
+    @Test func upright_the_nut_is_at_the_top_and_the_highest_string_at_the_right_or_flipped_the_left() {
+        let size = CGSize(width: 300, height: 800)
+        #expect(SteelBoard(size: size).point(along: 0, across: 0) == CGPoint(x: 300, y: 0))
+        #expect(SteelBoard(size: size, flipsStrings: true).point(along: 0, across: 0) == CGPoint(x: 0, y: 0))
+        #expect(SteelBoard(size: size).point(along: 1, across: 1).y == 800)
     }
 }
