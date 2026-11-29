@@ -155,13 +155,18 @@ struct PerformanceView: View {
     }
 
     /// The trailing column on a phone on its side. The circle's ring is in
-    /// its bottom trailing corner, under the display and the strips; the
-    /// other layouts have the effects and MIDI there too.
+    /// its bottom trailing corner, under the display with MIDI at its end
+    /// and the strips, so nothing lies beside the ring; the other layouts
+    /// have the effects there too, and MIDI under their keys.
     @ViewBuilder
     private func landscapeColumn(_ arrangement: ChordKeyArrangement) -> some View {
         if arrangement == .circle {
             VStack(spacing: 8) {
-                displayAndSound
+                HStack(spacing: 8) {
+                    displayAndSound
+                    midiChit
+                }
+                .fixedSize(horizontal: false, vertical: true)
                 if state.features.loops { LoopBar() }
                 if state.showsKeyStrip { KeyStrip() }
                 chordKeys(.circle)
