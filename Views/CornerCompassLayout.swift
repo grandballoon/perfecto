@@ -1,15 +1,16 @@
 import CoreGraphics
 
-/// Where the circle layout puts its two halves on a phone on its side.
+/// Where the play screen puts its two halves on a phone on its side, in
+/// every chord layout but the edge, so the compass is the same size and in
+/// the same place whichever keys are beside it.
 ///
 /// The compass is in the bottom leading corner, with the proportions it
 /// would have filling its half but a third less area, so it is under the
 /// hand that plays it and clear of the menu button. The trailing column has
-/// the note display, the strips and the ring of chord keys, and the ring
-/// sits in the column's bottom trailing corner.
+/// the note display, the strips and the chord keys.
 ///
 /// It is a value worked out from the size alone.
-struct RingLandscapeLayout: Equatable {
+struct CornerCompassLayout: Equatable {
     /// The step compass.
     var compass: CGRect
     /// The display, the strips and the chord keys.

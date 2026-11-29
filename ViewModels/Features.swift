@@ -24,6 +24,9 @@ struct Features: Equatable, Sendable {
     /// The sounds' categories, on the Sound page and the sound field.
     /// Without `.recorded` the mic sample is neither played nor recorded.
     var soundCategories: [SynthPreset.Category]
+    /// Setup's choice of the order the compass offers its chords in
+    /// (`ColorStepRanking`). Without it the compass has the one it starts with.
+    var compassOrder: Bool
     /// The effects: the effect strip, the Effects page and its key zones.
     var effects: Bool
     /// The slide on a chord key playing its brightness or its inversion.
@@ -62,6 +65,7 @@ extension Features {
         chordLayouts: ChordGridLayout.allCases,
         centerSurfaces: CenterSurface.allCases,
         soundCategories: SynthPreset.Category.allCases,
+        compassOrder: true,
         effects: true, keySlide: true, loops: true, piano: true, scorePractice: true,
         keyboard: true, gamepad: true, chordLink: true, sampledSounds: true)
 
@@ -72,6 +76,7 @@ extension Features {
         chordLayouts: [.circle, .horizontalBar],
         centerSurfaces: [.compass],
         soundCategories: SynthPreset.Category.allCases.filter { $0 != .recorded },
+        compassOrder: false,
         effects: false, keySlide: false, loops: false, piano: false, scorePractice: false,
         keyboard: false, gamepad: false, chordLink: false, sampledSounds: false)
 

@@ -12,7 +12,7 @@ struct FeaturesTests {
         #expect(all.soundCategories == SynthPreset.Category.allCases)
         #expect(all.sounds == SynthPreset.Category.allCases.flatMap(\.presets))
         #expect(all.menuPages == SidePanelPage.allCases)
-        #expect(all.effects && all.keySlide && all.loops && all.piano && all.offersScorePractice)
+        #expect(all.compassOrder && all.effects && all.keySlide && all.loops && all.piano && all.offersScorePractice)
         #expect(all.keyboard && all.gamepad && all.chordLink && all.sampledSounds)
     }
 
@@ -22,7 +22,7 @@ struct FeaturesTests {
         #expect(release.chordLayouts == [.circle, .horizontalBar])
         #expect(release.centerSurfaces == [.compass])
         #expect(release.menuPages == [.key, .sound, .setup])
-        #expect(!release.effects && !release.keySlide && !release.loops)
+        #expect(!release.compassOrder && !release.effects && !release.keySlide && !release.loops)
         #expect(!release.piano && !release.offersScorePractice)
         #expect(!release.keyboard && !release.gamepad && !release.chordLink && !release.sampledSounds)
     }

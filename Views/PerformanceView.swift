@@ -131,71 +131,35 @@ struct PerformanceView: View {
 
     // MARK: – Landscape layout
 
+    /// On its side, every layout but the edge has the compass in the bottom
+    /// leading corner, a third smaller than its half (`CornerCompassLayout`),
+    /// and the note display, the strips and the chord keys in a column
+    /// against the trailing edge.
     @ViewBuilder
     private func landscapeLayout(geo: GeometryProxy) -> some View {
         let arrangement = state.chordGridLayout.arrangement(isLandscape: true, handedness: state.handedness)
-        if arrangement == .circle {
-            ringLandscapeLayout(geo: geo)
-        } else if case .edge(let handedness) = arrangement {
+        if case .edge(let handedness) = arrangement {
             edgeLandscapeLayout(handedness: handedness)
         } else {
-        HStack(spacing: 0) {
-                let leftW = geo.size.width / 2
-                let panelH = geo.size.height
-
-                // Left panel: the compass, at the bottom so its lower
-                // margin lines up with the function buttons in the right
-                // panel.
+            let layout = CornerCompassLayout(size: geo.size)
+            ZStack {
                 StepCompassSurface()
                     .environment(state)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                    .padding(Self.edgeMargin)
-                    .frame(width: leftW, height: panelH)
-
-                // Right panel: OLED + chord grid + function buttons
-                VStack(spacing: 0) {
-                    displayAndSound
-                        .padding(.bottom, 8)
-                    if state.features.loops {
-                        LoopBar()
-                            .padding(.bottom, 8)
-                    }
-                    if state.showsKeyStrip {
-                        KeyStrip()
-                            .padding(.bottom, 8)
-                    }
-                    if state.features.effects {
-                        EffectStrip()
-                            .padding(.bottom, 8)
-                    }
-                    switch arrangement {
-                    case .row, .circle, .octave, .edge:
-                        chordKeys(arrangement)
-                            .padding(.vertical, 8)
-                    case .grid:
-                        Spacer()
-                        chordKeys(arrangement)
-                        Spacer()
-                    }
-                    functionButtons()
-                }
-                .padding(Self.edgeMargin)
-                .frame(width: geo.size.width - leftW, height: panelH)
-        }
+                    .frame(width: layout.compass.width, height: layout.compass.height)
+                    .position(x: layout.compass.midX, y: layout.compass.midY)
+                landscapeColumn(arrangement)
+                    .frame(width: layout.column.width, height: layout.column.height)
+                    .position(x: layout.column.midX, y: layout.column.midY)
+            }
         }
     }
 
-    /// The circle's own arrangement on a phone on its side
-    /// (`RingLandscapeLayout`). The compass is in the bottom leading corner;
-    /// the note display, the sound, the loops, and the key and the voicing
-    /// are over the chord keys, whose ring is against the trailing edge.
-    private func ringLandscapeLayout(geo: GeometryProxy) -> some View {
-        let layout = RingLandscapeLayout(size: geo.size)
-        return ZStack {
-            StepCompassSurface()
-                .environment(state)
-                .frame(width: layout.compass.width, height: layout.compass.height)
-                .position(x: layout.compass.midX, y: layout.compass.midY)
+    /// The trailing column on a phone on its side. The circle's ring is in
+    /// its bottom trailing corner, under the display and the strips; the
+    /// other layouts have the effects and MIDI there too.
+    @ViewBuilder
+    private func landscapeColumn(_ arrangement: ChordKeyArrangement) -> some View {
+        if arrangement == .circle {
             VStack(spacing: 8) {
                 displayAndSound
                 if state.features.loops { LoopBar() }
@@ -203,8 +167,33 @@ struct PerformanceView: View {
                 chordKeys(.circle)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
             }
-            .frame(width: layout.column.width, height: layout.column.height)
-            .position(x: layout.column.midX, y: layout.column.midY)
+        } else {
+            VStack(spacing: 0) {
+                displayAndSound
+                    .padding(.bottom, 8)
+                if state.features.loops {
+                    LoopBar()
+                        .padding(.bottom, 8)
+                }
+                if state.showsKeyStrip {
+                    KeyStrip()
+                        .padding(.bottom, 8)
+                }
+                if state.features.effects {
+                    EffectStrip()
+                        .padding(.bottom, 8)
+                }
+                switch arrangement {
+                case .row, .circle, .octave, .edge:
+                    chordKeys(arrangement)
+                        .padding(.vertical, 8)
+                case .grid:
+                    Spacer()
+                    chordKeys(arrangement)
+                    Spacer()
+                }
+                functionButtons()
+            }
         }
     }
 

@@ -20,11 +20,13 @@ struct SetupPanel: View {
 
             if state.features.keySlide { keySlideSection }
 
-            choiceSection("COMPASS ORDER",
-                          detail: "Which two of each kind of step the compass offers, near and far: up adds a tone, right raises one, left lowers one, down takes one away. Theory: in the key first, then the chord's own next tone (its 7th, then its 9th). Common: the chords played most first (7, maj7, min7, sus4, add9, 6), in the key or not.") {
-                Picker("Order", selection: $state.compassRanking) {
-                    ForEach(ColorStepRanking.allCases, id: \.self) { ranking in
-                        Text(ranking.displayName).tag(ranking)
+            if state.features.compassOrder {
+                choiceSection("COMPASS ORDER",
+                              detail: "Which two of each kind of step the compass offers, near and far: up adds a tone, right raises one, left lowers one, down takes one away. Theory: in the key first, then the chord's own next tone (its 7th, then its 9th). Common: the chords played most first (7, maj7, min7, sus4, add9, 6), in the key or not.") {
+                    Picker("Order", selection: $state.compassRanking) {
+                        ForEach(ColorStepRanking.allCases, id: \.self) { ranking in
+                            Text(ranking.displayName).tag(ranking)
+                        }
                     }
                 }
             }
