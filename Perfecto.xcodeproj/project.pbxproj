@@ -23,6 +23,7 @@
 		4C7D889678D3C5BE552DAEEF /* PerformanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 044A454352EB036A9EF35C95 /* PerformanceMode.swift */; };
 		4D6C4C3C1059E97D4020F7F2 /* Degree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D166369984572EF3023797E /* Degree.swift */; };
 		54162D074B2BE4D64E2E8ABA /* MidiSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3CE90D83CA87B4296BF0C5F /* MidiSink.swift */; };
+		5EE100000000000000000012 /* SlideMidi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE100000000000000000011 /* SlideMidi.swift */; };
 		6D3AE0E68E83D67BD96CEDB7 /* JoystickTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFFCC7F4B78811B16D415F1 /* JoystickTypes.swift */; };
 		7ED6D2137A9E03627C7F0B77 /* PerfectoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAE680B23C261DFD9FCD510C /* PerfectoApp.swift */; };
 		A1B2C3D4E5F6A1B2C3D40001 /* ChordNaming.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6A1B2C3D40002 /* ChordNaming.swift */; };
@@ -44,6 +45,7 @@
 		CCDD000000000000000000BC /* PlayModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCDD000000000000000000BB /* PlayModeTests.swift */; };
 		CCDD000000000000000000BF /* RecordingMidiBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCDD000000000000000000BE /* RecordingMidiBackend.swift */; };
 		CCDD000000000000000000D2 /* MidiSinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCDD000000000000000000D1 /* MidiSinkTests.swift */; };
+		5EE100000000000000000014 /* SlideMidiTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE100000000000000000013 /* SlideMidiTests.swift */; };
 		CCDD00000000000000003302 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCDD00000000000000003301 /* Logger.swift */; };
 		CCDD00000000000000003304 /* LogEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCDD00000000000000003303 /* LogEvent.swift */; };
 		CCDD00000000000000003306 /* FileLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCDD00000000000000003305 /* FileLogger.swift */; };
@@ -269,6 +271,7 @@
 		CCDD000000000000000000BE /* RecordingMidiBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingMidiBackend.swift; sourceTree = "<group>"; };
 		CCDD000000000000000000C7 /* PerfectoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PerfectoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CCDD000000000000000000D1 /* MidiSinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiSinkTests.swift; sourceTree = "<group>"; };
+		5EE100000000000000000013 /* SlideMidiTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideMidiTests.swift; sourceTree = "<group>"; };
 		CCDD00000000000000003301 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		CCDD00000000000000003303 /* LogEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogEvent.swift; sourceTree = "<group>"; };
 		CCDD00000000000000003305 /* FileLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileLogger.swift; sourceTree = "<group>"; };
@@ -279,6 +282,7 @@
 		D5E9A5000000000000000F01 /* SequencerPlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SequencerPlaybackTests.swift; sourceTree = "<group>"; };
 		E1E1668DFD39019C2EF87326 /* PerformanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceView.swift; sourceTree = "<group>"; };
 		E3CE90D83CA87B4296BF0C5F /* MidiSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiSink.swift; sourceTree = "<group>"; };
+		5EE100000000000000000011 /* SlideMidi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideMidi.swift; sourceTree = "<group>"; };
 		E3D7C28E298867E6FC8D2CE3 /* ChordEventSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordEventSink.swift; sourceTree = "<group>"; };
 		E7A000000000000000000001 /* MidiFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiFile.swift; sourceTree = "<group>"; };
 		E7A000000000000000000003 /* PerformanceVoicing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceVoicing.swift; sourceTree = "<group>"; };
@@ -602,6 +606,7 @@
 				C1B000000000000000000003 /* MidiAnnouncerSink.swift */,
 				C1B000000000000000000005 /* MidiNetwork.swift */,
 				E3CE90D83CA87B4296BF0C5F /* MidiSink.swift */,
+				5EE100000000000000000011 /* SlideMidi.swift */,
 			);
 			path = MIDI;
 			sourceTree = "<group>";
@@ -754,6 +759,7 @@
 			children = (
 				C1B000000000000000000007 /* MidiAnnouncerSinkTests.swift */,
 				CCDD000000000000000000D1 /* MidiSinkTests.swift */,
+				5EE100000000000000000013 /* SlideMidiTests.swift */,
 				E8FB154083B5CE327B3E8205 /* NotePlayerTests.swift */,
 			);
 			path = SinkTests;
@@ -1033,6 +1039,7 @@
 				CCDD000000000000000000BF /* RecordingMidiBackend.swift in Sources */,
 				C1B000000000000000000008 /* MidiAnnouncerSinkTests.swift in Sources */,
 				CCDD000000000000000000D2 /* MidiSinkTests.swift in Sources */,
+				5EE100000000000000000014 /* SlideMidiTests.swift in Sources */,
 				E8BB154083B5CE327B3E8205 /* NotePlayerTests.swift in Sources */,
 				CCDD00000000000000003308 /* LoggerTests.swift in Sources */,
 				EE2200000000000000001106 /* MicrophonePermissionTests.swift in Sources */,
@@ -1138,6 +1145,7 @@
 				C1B000000000000000000004 /* MidiAnnouncerSink.swift in Sources */,
 				C1B000000000000000000006 /* MidiNetwork.swift in Sources */,
 				54162D074B2BE4D64E2E8ABA /* MidiSink.swift in Sources */,
+				5EE100000000000000000012 /* SlideMidi.swift in Sources */,
 				4C7D889678D3C5BE552DAEEF /* PerformanceMode.swift in Sources */,
 				127D4567FB6CAA5C37D09E0A /* PerformanceState.swift in Sources */,
 				3596D666C3C2BB154DDAAE55 /* PerformanceView.swift in Sources */,

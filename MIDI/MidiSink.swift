@@ -9,6 +9,8 @@ protocol MidiBackend: AnyObject {
     func sendNoteOn(note: UInt8, velocity: UInt8, channel: UInt8, at time: TimeInterval)
     func sendNoteOff(note: UInt8, velocity: UInt8, channel: UInt8, at time: TimeInterval)
     func sendControlChange(controller: UInt8, value: UInt8, channel: UInt8)
+    /// `value` is 14 bits, 8192 the pitch unbent.
+    func sendPitchBend(value: UInt16, channel: UInt8)
 }
 
 // Production backend. Creates a virtual source (visible to Mac via USB) and an output
@@ -46,6 +48,10 @@ final class CoreMidiBackend: MidiBackend {
 
     func sendControlChange(controller: UInt8, value: UInt8, channel: UInt8) {
         send(status: 0xB0 | (channel & 0x0F), data1: controller, data2: value)
+    }
+
+    func sendPitchBend(value: UInt16, channel: UInt8) {
+        send(status: 0xE0 | (channel & 0x0F), data1: UInt8(value & 0x7F), data2: UInt8((value >> 7) & 0x7F))
     }
 
     // MARK: – Private
@@ -94,6 +100,7 @@ final class NoopMidiBackend: MidiBackend {
     func sendNoteOn(note: UInt8, velocity: UInt8, channel: UInt8, at time: TimeInterval) {}
     func sendNoteOff(note: UInt8, velocity: UInt8, channel: UInt8, at time: TimeInterval) {}
     func sendControlChange(controller: UInt8, value: UInt8, channel: UInt8) {}
+    func sendPitchBend(value: UInt16, channel: UInt8) {}
 }
 
 /// Broadcasts notes as MIDI note-on/off messages via an on-device virtual source.

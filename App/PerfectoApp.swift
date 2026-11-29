@@ -5,7 +5,9 @@ struct PerfectoApp: App {
     @State private var state: PerformanceState = {
         let logger    = FileLogger()
         let output    = AudioOutput(logger: logger)
-        let midi      = MidiSink(logger: logger)
+        // One "Perfecto" source, which the keys' notes and the steel's go out on.
+        let midiOut   = CoreMidiBackend(logger: logger)
+        let midi      = MidiSink(backend: midiOut, logger: logger)
         let announcer = MidiAnnouncerSink(logger: logger)
         let clock     = MasterClock()
         // The keys' notes and each layer's go through players of their
@@ -26,9 +28,10 @@ struct PerfectoApp: App {
             piano: piano,
             // Score practice plays the score on the same audio and MIDI.
             practiceSinks: [output.sink, midi],
-            // The steel's notes slide, which the MIDI the app sends has no
-            // way to say, so they are heard and not sent.
-            steelSinks: [output.sink, piano.line(.steel)],
+            // The steel's notes slide, so they go out on channels of their
+            // own, each bent as it slides.
+            steelSinks: [output.sink, SlideMidiSink(backend: midiOut, logger: logger),
+                         piano.line(.steel)],
             liveSound: keys,
             output:  output,
             micGate: MicrophonePermissionGate(logger: logger),

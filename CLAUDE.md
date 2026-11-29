@@ -161,7 +161,7 @@ Setup's Play choice (`PerformanceState.playSurface`, a `PlaySurface`) gives the 
 A finger takes the string whose lane it comes down in and keeps it wherever it goes, and the string's pitch is exactly where the finger is along the neck: struck at the nearest fret and bent from there, so a slide is one note sliding.
 Each string is one voice: the finger that came down last plays it, and lifting it hands the string to the finger beneath, which it slides to.
 `Steel` is the pure core (fingers in, `SteelEffect`s out) and `SteelState` its shell, which sounds them as notes on the steel's own sinks (`steelSinks`: the kernel and the piano's `steel` line), in the keys' sound with the effects as set; no mode knows of it.
-Its notes are heard and not sent, since the MIDI the app sends cannot say a slide, so with MIDI on the steel is silent, and the loops do not record it.
+Its notes are sent over MIDI too, by a sink of their own on the same "Perfecto" source (`SlideMidiSink`, over the shared `MidiBackend`): each sliding note on a channel of its own, 2 to 7, bent from the semitone nearest it and struck again on the one it has reached once it slides past the bend's ±2 semitones (`SlideMidi`, the pure core). The loops do not record it.
 While it has the screen the chord keys and the compass play nothing, the keyboard's and a controller's included (`playsChordKeys`); the tuning is a swipe field beside the sound (`SteelTuningField`), Setup can name every fret with its note, marked by the key (`SteelState.showsNotes`, `SteelNoteMark`: the tonic, the key's notes, the rest), and it can flip the strings across the neck, the highest at the bottom (`SteelState.flipsStrings`, read by `SteelBoard`).
 
 **The effect strip switches the effects while playing.**
@@ -312,7 +312,7 @@ The C++ core's tests are ported one for one into `Perfecto/Tests/PerfectoTheoryT
 
 ## MIDI
 
-App registers as a virtual MIDI source named "Perfecto". Channel 1, velocity 100 fixed in v1. The chorus and the reverb are sent as CC 93 and 91 while each is on; no other CC messages (the delay sends none). No program change or clock sync in v1. No MIDI input in v0.1.0.
+App registers as a virtual MIDI source named "Perfecto". Channel 1, velocity 100 fixed in v1; the lap steel's notes are on channels 2 to 7, one each, with pitch bend (±2 semitones, told each channel once by RPN 0). The chorus and the reverb are sent as CC 93 and 91 while each is on; no other CC messages (the delay sends none). No program change or clock sync in v1. No MIDI input in v0.1.0.
 
 ## V1 scope
 

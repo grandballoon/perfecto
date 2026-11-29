@@ -37,8 +37,16 @@ final class RecordingMidiBackend: MidiBackend {
         calls.append(Call(kind: .controlChange, note: controller, velocity: value, channel: channel))
     }
 
+    /// The pitch bends sent, in order, and on which channels.
+    private(set) var bends: [(value: UInt16, channel: UInt8)] = []
+
+    func sendPitchBend(value: UInt16, channel: UInt8) {
+        bends.append((value, channel))
+    }
+
     func reset() {
         calls = []
         noteTimes = []
+        bends = []
     }
 }
