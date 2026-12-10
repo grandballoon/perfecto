@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FE47000000000000000000A2 /* Features.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE47000000000000000000A1 /* Features.swift */; };
+		FE47000000000000000000B2 /* FeaturesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE47000000000000000000B1 /* FeaturesTests.swift */; };
 		E8ED0000000000000000000C /* ColorSurfaceLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8ED0000000000000000000B /* ColorSurfaceLayoutTests.swift */; };
 		CA5500000000000000000004 /* KeyAssistanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA5500000000000000000003 /* KeyAssistanceTests.swift */; };
 		E8ED0000000000000000000A /* ColorTreeSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8ED00000000000000000009 /* ColorTreeSurface.swift */; };
@@ -22,6 +24,7 @@
 		35F6583CBEB6BF98F245B31E /* JoystickMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A6B4053145E2EB28520223D /* JoystickMap.swift */; };
 		4C7D889678D3C5BE552DAEEF /* PerformanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 044A454352EB036A9EF35C95 /* PerformanceMode.swift */; };
 		4D6C4C3C1059E97D4020F7F2 /* Degree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D166369984572EF3023797E /* Degree.swift */; };
+		C1B000000000000000000A02 /* HeldMidi.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1B000000000000000000A01 /* HeldMidi.swift */; };
 		54162D074B2BE4D64E2E8ABA /* MidiSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3CE90D83CA87B4296BF0C5F /* MidiSink.swift */; };
 		6D3AE0E68E83D67BD96CEDB7 /* JoystickTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFFCC7F4B78811B16D415F1 /* JoystickTypes.swift */; };
 		7ED6D2137A9E03627C7F0B77 /* PerfectoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAE680B23C261DFD9FCD510C /* PerfectoApp.swift */; };
@@ -223,6 +226,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		FE47000000000000000000A1 /* Features.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features.swift; sourceTree = "<group>"; };
+		FE47000000000000000000B1 /* FeaturesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeaturesTests.swift; sourceTree = "<group>"; };
 		E8ED0000000000000000000B /* ColorSurfaceLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorSurfaceLayoutTests.swift; sourceTree = "<group>"; };
 		CA5500000000000000000003 /* KeyAssistanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyAssistanceTests.swift; sourceTree = "<group>"; };
 		E8ED00000000000000000009 /* ColorTreeSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorTreeSurface.swift; sourceTree = "<group>"; };
@@ -273,6 +278,7 @@
 		D5E9A4000000000000000F01 /* SequencerBarsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SequencerBarsTests.swift; sourceTree = "<group>"; };
 		D5E9A5000000000000000F01 /* SequencerPlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SequencerPlaybackTests.swift; sourceTree = "<group>"; };
 		E1E1668DFD39019C2EF87326 /* PerformanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceView.swift; sourceTree = "<group>"; };
+		C1B000000000000000000A01 /* HeldMidi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeldMidi.swift; sourceTree = "<group>"; };
 		E3CE90D83CA87B4296BF0C5F /* MidiSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiSink.swift; sourceTree = "<group>"; };
 		E3D7C28E298867E6FC8D2CE3 /* ChordEventSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordEventSink.swift; sourceTree = "<group>"; };
 		E7A000000000000000000001 /* MidiFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MidiFile.swift; sourceTree = "<group>"; };
@@ -485,6 +491,7 @@
 			isa = PBXGroup;
 			children = (
 				E7F000000000000000000007 /* EffectsState.swift */,
+				FE47000000000000000000A1 /* Features.swift */,
 				CA5500000000000000000001 /* KeyAssistance.swift */,
 				E7E100000000000000000001 /* PianoState.swift */,
 				E7F500000000000000000011 /* ScorePracticeState.swift */,
@@ -588,6 +595,7 @@
 			isa = PBXGroup;
 			children = (
 				C1B000000000000000000003 /* MidiAnnouncerSink.swift */,
+				C1B000000000000000000A01 /* HeldMidi.swift */,
 				C1B000000000000000000005 /* MidiNetwork.swift */,
 				E3CE90D83CA87B4296BF0C5F /* MidiSink.swift */,
 			);
@@ -875,6 +883,7 @@
 			isa = PBXGroup;
 			children = (
 				E7F000000000000000000013 /* EffectsStateTests.swift */,
+				FE47000000000000000000B1 /* FeaturesTests.swift */,
 				E7D1000000000000000000A5 /* EffectSlotsTests.swift */,
 				E7E100000000000000000007 /* PianoStateTests.swift */,
 				E7F500000000000000000017 /* ScorePracticeStateTests.swift */,
@@ -1031,6 +1040,7 @@
 				E7D1000000000000000000A6 /* EffectSlotsTests.swift in Sources */,
 				E7E100000000000000000008 /* PianoStateTests.swift in Sources */,
 				E7F500000000000000000018 /* ScorePracticeStateTests.swift in Sources */,
+				FE47000000000000000000B2 /* FeaturesTests.swift in Sources */,
 				E7C1000000000000000000AA /* KeyboardStateTests.swift in Sources */,
 				E7C1000000000000000000C8 /* GamepadStateTests.swift in Sources */,
 				E7E000000000000000000010 /* SidePanelStateTests.swift in Sources */,
@@ -1118,9 +1128,11 @@
 				E8BA63F038BAC8C746621FEC /* TimelineTime.swift in Sources */,
 				E8BD17E5F1BA786921BB086C /* ClockSchedule.swift in Sources */,
 				C1B000000000000000000004 /* MidiAnnouncerSink.swift in Sources */,
+				C1B000000000000000000A02 /* HeldMidi.swift in Sources */,
 				C1B000000000000000000006 /* MidiNetwork.swift in Sources */,
 				54162D074B2BE4D64E2E8ABA /* MidiSink.swift in Sources */,
 				4C7D889678D3C5BE552DAEEF /* PerformanceMode.swift in Sources */,
+				FE47000000000000000000A2 /* Features.swift in Sources */,
 				127D4567FB6CAA5C37D09E0A /* PerformanceState.swift in Sources */,
 				3596D666C3C2BB154DDAAE55 /* PerformanceView.swift in Sources */,
 				D5D93D4E967128BDFF819458 /* PitchClass.swift in Sources */,
@@ -1289,7 +1301,7 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lukesovernconley.pocketchord;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = YES;
@@ -1386,11 +1398,12 @@
 					"@executable_path/Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.lukesovernconley.pocketchord;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = SHIPPING;
 				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Perfecto/Sources/PerfectoKernel/include $(SRCROOT)/Perfecto/Sources/PerfectoKernelHost/include";
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;

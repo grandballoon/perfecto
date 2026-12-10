@@ -5,9 +5,10 @@ struct PerfectoApp: App {
     @State private var state: PerformanceState = {
         let logger    = FileLogger()
         let output    = AudioOutput(logger: logger)
-        let midi      = MidiSink(logger: logger)
-        let announcer = MidiAnnouncerSink(logger: logger)
         let clock     = MasterClock()
+        let midi      = MidiSink(clock: clock, logger: logger)
+        let features  = Features.build
+        let announcer: MidiAnnouncerSink? = features.chordLink ? MidiAnnouncerSink(logger: logger) : nil
         // The keys' notes and each layer's go through players of their
         // own, so each has its own sound, on the same audio and MIDI. The
         // layers' are sounded a moment after the clock's time, which is
@@ -18,6 +19,7 @@ struct PerfectoApp: App {
         let state = PerformanceState(
             sink:    keys,
             chordListener: announcer,
+            features: features,
             layerSink: {
                 NotePlayer([output.sink, midi, piano.line(.layers)], clock: clock,
                            lead: NotePlayer.sequencedLead)
@@ -49,7 +51,7 @@ struct PerfectoApp: App {
                 .background(WindowSize())
                 .onAppear {
                     MidiSink.logTopology()
-                    gamepadInput.play(state.gamepad)
+                    if state.features.gamepad { gamepadInput.play(state.gamepad) }
                 }
                 // Nothing sounds while the app is off the screen.
                 .onChange(of: scenePhase) { old, new in

@@ -56,7 +56,8 @@ private struct HotkeyTipSource: ViewModifier {
         content
             .onHover { isHovered = $0 }
             .anchorPreference(key: HotkeyTipKey.self, value: .bounds) { bounds in
-                guard isHovered, let button, let key = state.keyboard.keyName(for: button) else { return nil }
+                guard state.features.keyboard, isHovered, let button,
+                      let key = state.keyboard.keyName(for: button) else { return nil }
                 return HotkeyTip(key: key, bounds: bounds)
             }
     }
