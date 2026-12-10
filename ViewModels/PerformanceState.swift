@@ -309,6 +309,9 @@ final class PerformanceState {
     private var currentContext: ChordContext? = nil
     private(set) var activeVoicingText = "—"
 
+    /// What this build ships: which parts of the app are offered.
+    let features: Features
+
     let sequencerState: SequencerState
     let quickLoopState: QuickLoopState
     let effects: EffectsState
@@ -371,6 +374,7 @@ final class PerformanceState {
     /// `practiceSinks` are what score practice plays its score on.
     init(sink: any ChordEventSink,
          chordListener: (any ChordEventSink)? = nil,
+         features: Features = .everything,
          layerSink: (() -> any ChordEventSink)? = nil,
          layerLead: Double = 0,
          sequencer: SequencerState? = nil,
@@ -388,6 +392,7 @@ final class PerformanceState {
          logger: (any Logger)? = nil) {
         let clock = clock ?? MasterClock()
         let arpeggiator = Arpeggiator(downstream: sink, clock: clock)
+        self.features     = features
         self.sink         = chordListener.map { CompositeSink([arpeggiator, $0]) } ?? arpeggiator
         self.chordListener = chordListener
         self.layerSink    = layerSink ?? { sink }
@@ -432,6 +437,19 @@ final class PerformanceState {
         self.clock.onTick { [weak self] in
             guard let self else { return }
             self.mode.onClockTick(state: self)
+        }
+        startWithin(features)
+    }
+
+    /// Clamps each starting choice to what `features` offers, so the app
+    /// never opens showing something it cannot play.
+    private func startWithin(_ features: Features) {
+        if !features.chordLayouts.contains(chordGridLayout),
+           let first = features.chordLayouts.first {
+            chordGridLayout = first
+        }
+        if !features.sounds.contains(synthPreset) {
+            setSynthPreset(features.sounds.first ?? .electricPiano)
         }
     }
 
@@ -915,21 +933,23 @@ extension PerformanceState: LoopHost {
 extension PerformanceState: KeyboardHost {
     /// Whether score practice has the screen: the piano is expanded over
     /// the play screen, so the keys and the compass play nothing and the
-    /// play/stop key plays the score, not the loops.
+    /// play/stop key plays the score, not the loops. MIDI is the same
+    /// switch on both screens: it says where the sound is made.
     var isPractising: Bool { piano.isOn && piano.isExpanded }
 
     func tap(_ button: KeyboardButton) {
         if isPractising {
             switch button {
-            case .playStop:    practice.playOrStop()
-            case .loop, .midi: break
+            case .playStop: practice.playOrStop()
+            case .midi:     isExternalSynth.toggle()
+            case .loop:     break
             }
             return
         }
         switch button {
-        case .loop:     quickLoopState.hotkeyTapped()
+        case .loop:     guard features.loops else { return }; quickLoopState.hotkeyTapped()
         case .midi:     isExternalSynth.toggle()
-        case .playStop: quickLoopState.toggleRunning()
+        case .playStop: guard features.loops else { return }; quickLoopState.toggleRunning()
         }
     }
 }

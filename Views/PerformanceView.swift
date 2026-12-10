@@ -50,7 +50,7 @@ struct PerformanceView: View {
         .closingLoopBar()
         .showingHotkeyTips()
         .showingFieldPad()
-        .background(KeyboardInput(keyboard: state.keyboard))
+        .background(state.features.keyboard ? KeyboardInput(keyboard: state.keyboard) : nil)
         .environment(sidePanel)
     }
 
@@ -92,16 +92,20 @@ struct PerformanceView: View {
                 .padding(.top, 16)
                 .padding(.bottom, 12)
 
-            LoopBar()
-                .padding(.horizontal, 20)
+            if state.features.loops {
+                LoopBar()
+                    .padding(.horizontal, 20)
+            }
             if state.showsKeyStrip {
                 KeyStrip()
                     .padding(.horizontal, 20)
                     .padding(.top, 10)
             }
-            EffectStrip()
-                .padding(.horizontal, 20)
-                .padding(.top, 10)
+            if state.features.effects {
+                EffectStrip()
+                    .padding(.horizontal, 20)
+                    .padding(.top, 10)
+            }
 
             // Push the chord ring toward the bottom so it falls under the
             // thumb when the phone is held normally, rather than sitting
@@ -148,14 +152,18 @@ struct PerformanceView: View {
                 VStack(spacing: 0) {
                     displayAndSound
                         .padding(.bottom, 8)
-                    LoopBar()
-                        .padding(.bottom, 8)
+                    if state.features.loops {
+                        LoopBar()
+                            .padding(.bottom, 8)
+                    }
                     if state.showsKeyStrip {
                         KeyStrip()
                             .padding(.bottom, 8)
                     }
-                    EffectStrip()
-                        .padding(.bottom, 8)
+                    if state.features.effects {
+                        EffectStrip()
+                            .padding(.bottom, 8)
+                    }
                     switch arrangement {
                     case .row, .circle, .octave, .edge:
                         chordKeys(arrangement)
@@ -186,7 +194,7 @@ struct PerformanceView: View {
                 .position(x: layout.compass.midX, y: layout.compass.midY)
             VStack(spacing: 8) {
                 displayAndSound
-                LoopBar()
+                if state.features.loops { LoopBar() }
                 if state.showsKeyStrip { KeyStrip() }
                 chordKeys(.circle)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
@@ -224,8 +232,8 @@ struct PerformanceView: View {
                 ZStack {
                     chordKeys(.edge(handedness))
                     VStack(spacing: 8) {
-                        LoopBar()
-                        EffectStrip()
+                        if state.features.loops { LoopBar() }
+                        if state.features.effects { EffectStrip() }
                         EdgeCenterSurface()
                     }
                     .frame(width: center.width, height: center.height)

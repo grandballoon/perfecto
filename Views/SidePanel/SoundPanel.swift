@@ -9,11 +9,11 @@ struct SoundPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            ForEach(SynthPreset.Category.allCases) { category in
+            ForEach(state.features.soundCategories) { category in
                 presetSection(category)
             }
             outputSection
-            samplesSection
+            if state.features.sampledSounds { samplesSection }
         }
         .onReceive(NotificationCenter.default.publisher(
             for: AVAudioSession.routeChangeNotification
